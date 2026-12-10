@@ -1,8 +1,8 @@
 {
-  "versionCode": 17,
-  "versionName": "1.1.8",
-  "apkUrl": "https://api.github.com/repos/KangNa-K/PinPin-updates/releases/assets/723219795",
-  "sha256": "548f0c5b6f7b586985ef0aa599b81d1d876b329f46664bdb92a718221fdc029d",
-  "size": 5087925,
-  "notes": "修复悬浮球拖动选择区域时越过触摸阈值后无法继续拖动的问题；完善悬浮球窗口手势在进入选区后的连续拖动。"
+  "versionCode": 18,
+  "versionName": "1.1.9",
+  "apkUrl": "https://api.github.com/repos/KangNa-K/PinPin-updates/releases/assets/862429176",
+  "sha256": "fea8b607a5e145e05611a686b95c48a2e4f1f39b3881f9d59be831a1e6ed6ff4",
+  "size": 5087525,
+  "notes": "修复钉图收起为圆形缩略图后，长按拖动时停顿会出现黄圈，导致缩略图无法继续拖动或轻点恢复的问题。"
 }

@@ -406,6 +406,7 @@ class BallView @JvmOverloads constructor(
         }
     }
     private val armRunnable: Runnable = Runnable {
+        val host = host ?: return@Runnable
         if (state == State.DRAGGING) {
             if (armTracker.remainingMs(SystemClock.uptimeMillis()) > 0) {
                 restartArmTimer()
@@ -428,15 +429,7 @@ class BallView @JvmOverloads constructor(
                 // state = SELECTING directly — this avoids a one-frame
                 // flash of the ARMED (yellow-ring) state that causes
                 // the selection rect to visually "jump".
-                val host = host
-                if (host != null) {
-                    host.onArm(centerX, centerY)
-                } else {
-                    // No host — fall back to ARMED so the state
-                    // machine still works for ACTION_UP handling.
-                    state = State.ARMED
-                    invalidate()
-                }
+                host.onArm(centerX, centerY)
             }
         }
     }
@@ -756,7 +749,8 @@ class BallView @JvmOverloads constructor(
                 moveBallWithFinger(event, lp)
                 armX = rawX
                 armY = rawY
-                if (!moveOnly && hasDragged) {
+                // Minimized pins use the same view without a screenshot host.
+                if (host != null && !moveOnly && hasDragged) {
                     if (!wasDragged) {
                         armTracker.start(rawX, rawY, SystemClock.uptimeMillis())
                         restartArmTimer()
