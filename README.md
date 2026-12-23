@@ -2,6 +2,11 @@
 
 Android 悬浮截图与图片固定工具。项目使用 Kotlin、Compose、Room、Hilt、Foreground Service 和 AccessibilityService。
 
+## 下载
+
+- 最新版本与已签名安装包：<https://github.com/KangNa-K/PinPin/releases/latest>
+- 每个版本的 Release 附带 `PinPin-<版本>.apk`，下载后直接安装；已安装旧版本的设备可通过应用内更新升级到同一版本。
+
 ## 环境要求
 
 - JDK 17
